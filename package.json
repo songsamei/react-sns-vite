@@ -19,7 +19,8 @@
     "jwt-decode": "^4.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router": "^7.0.0"
+    "react-router": "^7.0.0",
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.0.0",

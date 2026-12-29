@@ -3,8 +3,19 @@ import {
   FormControl, Select, MenuItem, Box,
 } from '@mui/material';
 import { PhotoCamera } from '@mui/icons-material';
+import { jwtDecode } from 'jwt-decode';
+import { useState } from 'react';
+import { useNavigate } from 'react-router';
 
 function Register() {
+  const navigate = useNavigate();
+  const token = localStorage.getItem("token");
+  const dToken = jwtDecode(token);
+  const serverUrl = import.meta.env.VITE_SERVER_URL;
+  const [files, setFile] = useState();
+  const [title, setTitle] = useState();
+  const [content, setContent] = useState();
+
   return (
     <Container maxWidth="sm" disableGutters>
       <Stack spacing={2.5}>
@@ -21,8 +32,8 @@ function Register() {
           </Select>
         </FormControl>
 
-        <TextField label="제목" fullWidth />
-        <TextField label="내용" fullWidth multiline rows={4} />
+        <TextField value={title} onChange={e => setTitle(e.target.value)} label="제목" fullWidth />
+        <TextField value={content} onChange={e => setContent(e.target.value)} label="내용" fullWidth multiline rows={4} />
 
         <Stack direction="row" spacing={1.5} alignItems="center" sx={{ minWidth: 0 }}>
           <PhotoCamera color="primary" />
@@ -31,6 +42,10 @@ function Register() {
               첨부할 파일 선택
             </Typography>
             <Box
+              onChange={(e) => {
+                const files = e.target.files;
+                setFile(files);
+              }}
               component="input"
               id="file-upload"
               type="file"
